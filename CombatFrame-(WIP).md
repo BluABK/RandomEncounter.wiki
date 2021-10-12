@@ -6,14 +6,13 @@ Dynamically generates a Combat screen/frame for a given encounter.
 NB: Using `'▒'` as auto-fill char to show difference between unset items and intentionally set whitespace (`' '`).
 
 ```cs
-ScreenBuffer buf = new ScreenBuffer(MyScreen.Width, MyScreen.Height, MyScreen.DefaultBgColor, MyScreen.DefaultFgColor, autofillChar: '▒');
+ScreenBuffer buf =             new(MyScreen.Width, MyScreen.Height, MyScreen.DefaultBgColor, MyScreen.DefaultFgColor, autofillChar: '▒');
 
-int midSectionHeight = MyScreen.Height - Defender.Height - Attacker.Height - 9;
-
-Box midSectionBox =            new(MyScreen, MyScreen.Width, midSectionHeight, padding: false);
 Box defenderPaddingBox =       new(MyScreen, Math.Abs(MyScreen.Width - Defender.Width), Defender.Height, padding: false);
 Box attackerPaddingBox =       new(MyScreen, Math.Abs(MyScreen.Width - Attacker.Width), Attacker.Height, padding: false);
 BoxBordered bottomSectionBox = new(MyScreen, Math.Abs(MyScreen.Width), 8, padding: false);
+
+Box midSectionBox =            new(MyScreen, MyScreen.Width, MyScreen.Height - Defender.Height - Attacker.Height - bottomSectionBox.Height, padding: false);
 ```
 
 Initial buffer:
